@@ -14,6 +14,7 @@ import { Podcast } from '../types';
 const STORAGE_KEY = '@teknocast/favorites';
 
 type FavoritesContextValue = {
+  clearFavorites: () => Promise<void>;
   favorites: Podcast[];
   hydrated: boolean;
   isFavorite: (collectionId: number) => boolean;
@@ -61,9 +62,22 @@ export function FavoritesProvider({ children }: PropsWithChildren) {
     }
   }, [favorites]);
 
+  const clearFavorites = useCallback(async () => {
+    const previousFavorites = favorites;
+    setFavorites([]);
+
+    try {
+      await AsyncStorage.removeItem(STORAGE_KEY);
+    } catch (error) {
+      setFavorites(previousFavorites);
+      console.warn('Kaydedilen podcastler silinemedi.', error);
+      throw error;
+    }
+  }, [favorites]);
+
   const value = useMemo(
-    () => ({ favorites, hydrated, isFavorite, toggleFavorite }),
-    [favorites, hydrated, isFavorite, toggleFavorite],
+    () => ({ clearFavorites, favorites, hydrated, isFavorite, toggleFavorite }),
+    [clearFavorites, favorites, hydrated, isFavorite, toggleFavorite],
   );
 
   return <FavoritesContext.Provider value={value}>{children}</FavoritesContext.Provider>;
