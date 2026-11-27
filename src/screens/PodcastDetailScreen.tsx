@@ -42,6 +42,26 @@ export function PodcastDetailScreen({ route }: Props) {
     }
   }
 
+  function handleFavoritePress() {
+    if (!saved) {
+      void toggleFavorite(podcast);
+      return;
+    }
+
+    Alert.alert(
+      'Kaydedilenlerden çıkarılsın mı?',
+      `“${podcast.collectionName}” dinleme listenizden kaldırılacak.`,
+      [
+        { text: 'Vazgeç', style: 'cancel' },
+        {
+          text: 'Kaydı çıkar',
+          style: 'destructive',
+          onPress: () => void toggleFavorite(podcast),
+        },
+      ],
+    );
+  }
+
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -57,7 +77,7 @@ export function PodcastDetailScreen({ route }: Props) {
 
         <View style={styles.actions}>
           <Pressable
-            onPress={() => void toggleFavorite(podcast)}
+            onPress={handleFavoritePress}
             style={[styles.actionButton, saved && styles.savedButton]}
           >
             <Ionicons color={saved ? '#FFFFFF' : colors.primary} name={saved ? 'bookmark' : 'bookmark-outline'} size={20} />
