@@ -9,6 +9,10 @@ export type Podcast = {
   collectionViewUrl?: string;
 };
 
+export type SavedPodcast = Podcast & {
+  savedAt?: string;
+};
+
 export type SortOrder = 'asc' | 'desc';
 
 export type RootStackParamList = {

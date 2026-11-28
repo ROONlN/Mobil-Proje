@@ -9,13 +9,13 @@ import {
   useState,
 } from 'react';
 
-import { Podcast } from '../types';
+import { Podcast, SavedPodcast } from '../types';
 
 const STORAGE_KEY = '@teknocast/favorites';
 
 type FavoritesContextValue = {
   clearFavorites: () => Promise<void>;
-  favorites: Podcast[];
+  favorites: SavedPodcast[];
   hydrated: boolean;
   isFavorite: (collectionId: number) => boolean;
   toggleFavorite: (podcast: Podcast) => Promise<void>;
@@ -24,14 +24,14 @@ type FavoritesContextValue = {
 const FavoritesContext = createContext<FavoritesContextValue | undefined>(undefined);
 
 export function FavoritesProvider({ children }: PropsWithChildren) {
-  const [favorites, setFavorites] = useState<Podcast[]>([]);
+  const [favorites, setFavorites] = useState<SavedPodcast[]>([]);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
     async function loadFavorites() {
       try {
         const stored = await AsyncStorage.getItem(STORAGE_KEY);
-        if (stored) setFavorites(JSON.parse(stored) as Podcast[]);
+        if (stored) setFavorites(JSON.parse(stored) as SavedPodcast[]);
       } catch (error) {
         console.warn('Kaydedilen podcastler okunamadı.', error);
       } finally {
@@ -49,9 +49,9 @@ export function FavoritesProvider({ children }: PropsWithChildren) {
 
   const toggleFavorite = useCallback(async (podcast: Podcast) => {
     const alreadySaved = favorites.some((item) => item.collectionId === podcast.collectionId);
-    const nextFavorites = alreadySaved
+    const nextFavorites: SavedPodcast[] = alreadySaved
       ? favorites.filter((item) => item.collectionId !== podcast.collectionId)
-      : [podcast, ...favorites];
+      : [{ ...podcast, savedAt: new Date().toISOString() }, ...favorites];
 
     setFavorites(nextFavorites);
 

@@ -3,14 +3,17 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../constants/theme';
 import { Podcast } from '../types';
+import { shortDateTime } from '../utils/date';
 
 type Props = {
   podcast: Podcast;
   onPress: () => void;
   saved?: boolean;
+  savedAt?: string;
 };
 
-export function PodcastCard({ podcast, onPress, saved = false }: Props) {
+export function PodcastCard({ podcast, onPress, saved = false, savedAt }: Props) {
+  const savedAtLabel = shortDateTime(savedAt);
   return (
     <Pressable
       accessibilityRole="button"
@@ -41,6 +44,9 @@ export function PodcastCard({ podcast, onPress, saved = false }: Props) {
             <Text style={styles.episodeCount}>{podcast.trackCount} bölüm</Text>
           )}
         </View>
+        {savedAtLabel && (
+          <Text style={styles.savedAt}>Kaydedildi: {savedAtLabel}</Text>
+        )}
       </View>
       <Ionicons color={colors.primary} name="chevron-forward" size={22} />
     </Pressable>
@@ -95,4 +101,5 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   episodeCount: { color: colors.muted, fontSize: 11, marginLeft: 8 },
+  savedAt: { color: colors.success, fontSize: 11, fontWeight: '700', marginTop: 7 },
 });

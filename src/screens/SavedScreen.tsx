@@ -80,6 +80,7 @@ export function SavedScreen() {
             onPress={() => navigation.navigate('Detay', { podcast: item })}
             podcast={item}
             saved
+            savedAt={item.savedAt}
           />
         )}
         showsVerticalScrollIndicator={false}

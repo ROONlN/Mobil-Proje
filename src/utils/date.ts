@@ -24,3 +24,18 @@ export function longDate(value?: string): string {
     year: 'numeric',
   }).format(date);
 }
+
+export function shortDateTime(value?: string): string | null {
+  if (!value) return null;
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return null;
+
+  return new Intl.DateTimeFormat('tr-TR', {
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+  }).format(date);
+}
