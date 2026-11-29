@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons } from '@expo/vector-icons';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useNavigation } from '@react-navigation/native';
@@ -22,6 +23,7 @@ import { useFavorites } from '../context/FavoritesContext';
 import { Podcast, RootStackParamList, SortOrder } from '../types';
 
 const API_URL = 'https://itunes.apple.com/search?limit=25&term=technology&entity=podcast';
+const SEARCH_STORAGE_KEY = '@teknocast/last-search';
 
 type ApiResponse = { resultCount: number; results: Podcast[] };
 type Navigation = NativeStackNavigationProp<RootStackParamList>;
@@ -43,6 +45,7 @@ export function PodcastListScreen() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [searchHydrated, setSearchHydrated] = useState(false);
 
   const fetchPodcasts = useCallback(async () => {
     setLoading(true);
@@ -77,6 +80,38 @@ export function PodcastListScreen() {
   useEffect(() => {
     void fetchPodcasts();
   }, [fetchPodcasts]);
+
+  useEffect(() => {
+    async function restoreSearch() {
+      try {
+        const storedSearch = await AsyncStorage.getItem(SEARCH_STORAGE_KEY);
+        if (storedSearch) setSearch(storedSearch);
+      } catch (storageError) {
+        console.warn('Son arama okunamadı.', storageError);
+      } finally {
+        setSearchHydrated(true);
+      }
+    }
+
+    void restoreSearch();
+  }, []);
+
+  useEffect(() => {
+    if (!searchHydrated) return;
+
+    const timer = setTimeout(() => {
+      const trimmedSearch = search.trim();
+      const storageOperation = trimmedSearch
+        ? AsyncStorage.setItem(SEARCH_STORAGE_KEY, search)
+        : AsyncStorage.removeItem(SEARCH_STORAGE_KEY);
+
+      void storageOperation.catch((storageError) => {
+        console.warn('Son arama saklanamadı.', storageError);
+      });
+    }, 350);
+
+    return () => clearTimeout(timer);
+  }, [search, searchHydrated]);
 
   const genres = useMemo(
     () => [
