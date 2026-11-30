@@ -24,6 +24,7 @@ import { Podcast, RootStackParamList, SortOrder } from '../types';
 
 const API_URL = 'https://itunes.apple.com/search?limit=25&term=technology&entity=podcast';
 const SEARCH_STORAGE_KEY = '@teknocast/last-search';
+const SORT_STORAGE_KEY = '@teknocast/sort-order';
 
 type ApiResponse = { resultCount: number; results: Podcast[] };
 type Navigation = NativeStackNavigationProp<RootStackParamList>;
@@ -46,6 +47,7 @@ export function PodcastListScreen() {
   const [error, setError] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [searchHydrated, setSearchHydrated] = useState(false);
+  const [sortHydrated, setSortHydrated] = useState(false);
 
   const fetchPodcasts = useCallback(async () => {
     setLoading(true);
@@ -112,6 +114,29 @@ export function PodcastListScreen() {
 
     return () => clearTimeout(timer);
   }, [search, searchHydrated]);
+
+  useEffect(() => {
+    async function restoreSortOrder() {
+      try {
+        const storedOrder = await AsyncStorage.getItem(SORT_STORAGE_KEY);
+        if (storedOrder === 'asc' || storedOrder === 'desc') setSortOrder(storedOrder);
+      } catch (storageError) {
+        console.warn('Sıralama seçimi okunamadı.', storageError);
+      } finally {
+        setSortHydrated(true);
+      }
+    }
+
+    void restoreSortOrder();
+  }, []);
+
+  useEffect(() => {
+    if (!sortHydrated) return;
+
+    void AsyncStorage.setItem(SORT_STORAGE_KEY, sortOrder).catch((storageError) => {
+      console.warn('Sıralama seçimi saklanamadı.', storageError);
+    });
+  }, [sortHydrated, sortOrder]);
 
   const genres = useMemo(
     () => [
