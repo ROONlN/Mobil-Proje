@@ -194,6 +194,16 @@ export function PodcastListScreen() {
             <Ionicons color={colors.muted} name="search-outline" size={44} />
             <Text style={styles.emptyTitle}>Sonuç bulunamadı</Text>
             <Text style={styles.statusText}>Aramanızı veya tür seçiminizi değiştirin.</Text>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => {
+                setSearch('');
+                setSelectedGenre('Tümü');
+              }}
+              style={styles.clearFiltersButton}
+            >
+              <Text style={styles.clearFiltersText}>Filtreleri temizle</Text>
+            </Pressable>
           </View>
         }
         ListHeaderComponent={
@@ -328,4 +338,6 @@ const styles = StyleSheet.create({
   sortText: { color: colors.primary, fontSize: 12, fontWeight: '900' },
   empty: { alignItems: 'center', paddingTop: 62 },
   emptyTitle: { color: colors.text, fontSize: 18, fontWeight: '800', marginTop: 10 },
+  clearFiltersButton: { backgroundColor: colors.primary, borderRadius: 12, marginTop: 18, paddingHorizontal: 18, paddingVertical: 11 },
+  clearFiltersText: { color: '#FFFFFF', fontSize: 13, fontWeight: '800' },
 });
