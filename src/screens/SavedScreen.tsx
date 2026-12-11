@@ -73,7 +73,7 @@ export function SavedScreen() {
               </View>
               <Text style={styles.headerText}>{favorites.length} podcast kalıcı olarak saklanıyor.</Text>
             </View>
-          ) : null
+          ) : undefined
         }
         renderItem={({ item }) => (
           <PodcastCard
