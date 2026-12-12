@@ -23,6 +23,12 @@
     "plugins": [
       "expo-font",
       "expo-status-bar"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "3965808b-f72b-4ef8-9031-522ef36cf821"
+      }
+    },
+    "owner": "hsynydn"
   }
 }

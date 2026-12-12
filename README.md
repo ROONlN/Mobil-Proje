@@ -21,6 +21,7 @@ TeknoCast, iTunes Search API'den teknoloji podcast'lerini çalışma anında çe
 - Büyük/küçük harfe duyarsız arama
 - Tür (`primaryGenreName`) çipleriyle süzme
 - A→Z / Z→A sıralama düğmesi
+- Arama ve sıralama tercihini AsyncStorage ile hatırlama
 - Bottom Tab + Native Stack navigasyonu
 - Navigasyon parametresiyle ayrıntı ekranı
 - AsyncStorage ile kalıcı kayıtlar
@@ -28,6 +29,11 @@ TeknoCast, iTunes Search API'den teknoloji podcast'lerini çalışma anında çe
 - Bölüm sayısı, tür ve son bölüm tarihi
 - Son bölüm tarihini "x gün önce" gösterme
 - Apple Podcasts bağlantısını açma
+- Aşağı çekerek listeyi yenileme
+- Podcast paylaşma
+- Kaydedilenler sekmesinde kayıt sayısı rozeti
+- Kaydı çıkarma ve tümünü silme öncesinde onay
+- Kaydedilme tarihini gösterme
 
 ## Kurulum
 
@@ -46,14 +52,17 @@ npx tsc --noEmit
 ## APK oluşturma
 
 ```bash
-npx eas build -p android --profile preview
+npx eas-cli build -p android --profile preview
 ```
 
 ## Ekran görüntüleri
 
-Teslimden önce bu bölüme Liste, Detay ve Kaydedilenler ekran görüntüleri eklenecektir.
+- Liste ekranı: Eklenecek
+- Detay ekranı: Eklenecek
+- Kaydedilenler ekranı: Eklenecek
 
 ## Bağlantılar
 
-- APK: Teslimden önce eklenecek.
-- En fazla 1 dakikalık ekran kaydı: Teslimden önce eklenecek.
+- [Android APK'yı indir](https://expo.dev/artifacts/eas/ejYLUKJGbb4ITfeGhHs4fYE2ZjkZxTIodOZ0HMp7ry8.apk)
+- [EAS Build ayrıntıları](https://expo.dev/accounts/hsynydn/projects/teknocast-g231210046/builds/a8be99f0-6327-4e52-a85a-c6e938a646c7)
+- En fazla 1 dakikalık ekran kaydı: Eklenecek
